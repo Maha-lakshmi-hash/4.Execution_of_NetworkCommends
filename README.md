@@ -45,8 +45,6 @@ This commands includes
 # 6.getmac
 <img width="1009" height="203" alt="image" src="https://github.com/user-attachments/assets/07afa602-8358-4cbe-acb6-a71d83eb5e89" />
 
-# 7.hostname
-<img width="543" height="69" alt="image" src="https://github.com/user-attachments/assets/e558def6-07f4-45e8-8789-f858c417311c" />
 
 # 8.nbtstat
 <img width="1226" height="609" alt="image" src="https://github.com/user-attachments/assets/a596271e-d262-4fbc-9cbb-ef9707b640ce" />
