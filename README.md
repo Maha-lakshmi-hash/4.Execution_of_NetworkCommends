@@ -1,4 +1,7 @@
 # 4.Execution_of_NetworkCommands
+### Developed By: MAHA LAKSHMI K
+### Reg No: 212225040220
+
 ## AIM :Use of Network commands in Real Time environment
 ## Software : Command Prompt And Network Protocol Analyzer
 ## Procedure: To do this EXPERIMENT- follows these steps:
@@ -26,34 +29,83 @@ This commands includes
 • Other IP Commands e.g. show ip route etc.
 <BR>
 
+
+## Program
+## Server.py
+```py
+import socket
+import subprocess
+import re
+
+s = socket.socket()
+s.bind(('localhost', 8000))
+s.listen(5)
+
+print("Server is waiting for connection...")
+
+c, addr = s.accept()
+print("Connected to:", addr)
+
+while True:
+    hostname = c.recv(1024).decode()
+
+    if not hostname:
+        break
+
+    if hostname.lower() == "exit":
+        break
+
+    result = subprocess.run(
+        ["ping", "-n", "4", hostname],
+        capture_output=True,
+        text=True
+    )
+
+    match = re.search(
+        r"Minimum\s*=\s*(\d+)ms.*Maximum\s*=\s*(\d+)ms.*Average\s*=\s*(\d+)ms",
+        result.stdout
+    )
+
+    if match:
+        min_time, max_time, avg_time = match.groups()
+        response = (
+            f"Minimum: {min_time} ms\n"
+            f"Average: {avg_time} ms\n"
+            f"Maximum: {max_time} ms"
+        )
+    else:
+        response = "Host Not Found or Ping Failed"
+
+    c.send(response.encode())
+
+c.close()
+s.close()
+```
+### Client.py
+```py
+import socket
+
+s = socket.socket()
+s.connect(('localhost', 8000))
+
+while True:
+    ip = input("Enter the website you want to ping: ")
+
+    if ip.lower() == 'exit':
+        break
+
+    s.send(ip.encode())
+
+    result = s.recv(4096).decode()
+    print("\nPing Statistics:")
+    print(result)
+
+s.close()
+```
+
 ## Output
-# 1.netstat
-<img width="902" height="807" alt="image" src="https://github.com/user-attachments/assets/6b63ba87-5ada-411b-a921-aedaaef3492c" />
 
-# 2.ipconfig
-<img width="1010" height="888" alt="image" src="https://github.com/user-attachments/assets/37d91426-db5f-44d1-8fec-2932d0ca919e" />
-
-# 3.ping
-<img width="883" height="305" alt="image" src="https://github.com/user-attachments/assets/827cebc5-b6c5-4991-891c-c5f873bdc4ce" />
-
-# 4.tracert
-<img width="697" height="368" alt="image" src="https://github.com/user-attachments/assets/28aa7fd2-c1db-4e83-a1eb-2e4b489bc4ca" />
-
-# 5.nslookup
-<img width="584" height="341" alt="image" src="https://github.com/user-attachments/assets/057c0849-e8c6-46d7-9f69-2110431cf963" />
-
-# 6.getmac
-<img width="1009" height="203" alt="image" src="https://github.com/user-attachments/assets/07afa602-8358-4cbe-acb6-a71d83eb5e89" />
-
-
-# 8.nbtstat
-<img width="1226" height="609" alt="image" src="https://github.com/user-attachments/assets/a596271e-d262-4fbc-9cbb-ef9707b640ce" />
-
-# 9.arp
-<img width="1130" height="792" alt="image" src="https://github.com/user-attachments/assets/acfd97d8-3bb2-4d32-bf71-94378cd2dcbf" />
-
-# 10.systeminfo
-<img width="1298" height="995" alt="image" src="https://github.com/user-attachments/assets/cd24d439-5efc-4c5c-967c-6f79b4b6684b" />
+<img width="1865" height="962" alt="Screenshot 2026-11-30 161528" src="https://github.com/user-attachments/assets/93d2891a-5199-49c6-acfe-05903a13a7a5" />
 
 ## Result
-Thus Execution of Network commands Performed.
+Thus Execution of Network commands Performed 
